@@ -9,7 +9,7 @@ The completed run is `results/campaign-20261110T035318937901Z`. Its `paper-resul
 The local tools are installed under `.tools/`. On a fresh copy, run `./setup.sh` first. Setup targets Linux x86-64 with Java 25 and Python 3.14. It checks the Besu and Solidity downloads against pinned SHA-256 digests and installs the pinned Python dependencies.
 
 ```bash
-cd /home/gowher/Desktop/BRAINS
+cd ~/BRAINS
 .tools/venv/bin/python campaign.py --replicates 8 --seeds-per-chain 4
 python3 analyze_campaign.py results/<campaign-directory> --out results/<campaign-directory>/paper-results --plot
 ```
@@ -27,7 +27,7 @@ The analyzer checks source hashes, seed matching, transaction order, eligibility
 ## Calibration and conformance
 
 ```bash
-cd /home/gowher/Desktop/BRAINS
+cd ~/BRAINS
 .tools/venv/bin/python experiment.py pilot
 .tools/venv/bin/python experiment.py sweep --replicates 1 --burst-width 24 --grace-blocks 3
 ```
@@ -51,7 +51,7 @@ Each run saves `configuration.json`, `traces.jsonl`, `summary.json`, `resources.
 The six fixture pairs are scale-one GridWeave conflict cases with matching saved VERCLO outcomes of `CLOSED` and `DISPUTED`. The exporter checks the receipt-stream digests against both frozen predictions. The replay treats the closed fixture as an already assessed case and turns its paired adverse stream digest into an authorized challenge marker. It keeps meter data, declarations, and challenge contents off-chain.
 
 ```bash
-python3 export_fixtures.py /home/gowher/Desktop/VERCLO_PhD fixtures/gridweave.json
+python3 export_fixtures.py ~/VERCLO_PhD fixtures/gridweave.json
 ```
 
 The contract handles one challenge and one recorded closure per case. It measures the ordering and publication of assertions within that case. Physical erasure, the merits of the challenge, and transaction inclusion under network failure are outside this pilot's scope.
